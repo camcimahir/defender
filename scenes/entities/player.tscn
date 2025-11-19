@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://cdwlc4mf8yi3p"]
+
+[ext_resource type="Texture2D" uid="uid://b7j0a304yqle6" path="res://assets/character.png" id="1_3vyb7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
+radius = 30.149628
+
+[node name="Player" type="CharacterBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_g2els")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.6060882, 0.4732954, 0.4972453, 1)
+texture = ExtResource("1_3vyb7")
