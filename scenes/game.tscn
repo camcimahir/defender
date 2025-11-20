@@ -1,13 +1,30 @@
-[gd_scene load_steps=6 format=3 uid="uid://dqc2bqvwxtlfy"]
+[gd_scene load_steps=9 format=3 uid="uid://dqc2bqvwxtlfy"]
 
-[ext_resource type="Script" uid="uid://178c50xrf0je" path="res://src/game.gd" id="1_iywne"]
+[ext_resource type="Script" path="res://src/game.gd" id="1_iywne"]
+[ext_resource type="Texture2D" uid="uid://ui1wmjen5s3s" path="res://assets/background.jpg" id="1_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://ctxciln3n180r" path="res://assets/dirt_vignette.png" id="2_iywne"]
 [ext_resource type="PackedScene" uid="uid://cjkh23m034ae5" path="res://scenes/entities/restaurant.tscn" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://cdwlc4mf8yi3p" path="res://scenes/entities/player.tscn" id="2_yqjtg"]
+[ext_resource type="Texture2D" uid="uid://byxeu7h8uybbd" path="res://assets/vignette.png" id="3_iywne"]
 [ext_resource type="PackedScene" uid="uid://b54qtlejmix04" path="res://scenes/entities/grid.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://dc2y2ol2bta7p" path="res://scenes/ui/interface.tscn" id="4_lbhrr"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_iywne")
+
+[node name="Background" type="Sprite2D" parent="."]
+scale = Vector2(1.0166667, 1.0166667)
+texture = ExtResource("1_lbhrr")
+metadata/_edit_lock_ = true
+
+[node name="DirtVignette" type="Sprite2D" parent="."]
+scale = Vector2(0.549537, 0.549537)
+texture = ExtResource("2_iywne")
+metadata/_edit_lock_ = true
+
+[node name="Vignette" type="Sprite2D" parent="."]
+scale = Vector2(1.064699, 1.064699)
+texture = ExtResource("3_iywne")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
