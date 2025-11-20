@@ -1,6 +1,6 @@
-[gd_scene load_steps=11 format=3 uid="uid://dqc2bqvwxtlfy"]
+[gd_scene load_steps=13 format=3 uid="uid://dqc2bqvwxtlfy"]
 
-[ext_resource type="Script" path="res://src/game.gd" id="1_iywne"]
+[ext_resource type="Script" uid="uid://178c50xrf0je" path="res://src/game.gd" id="1_iywne"]
 [ext_resource type="Texture2D" uid="uid://ui1wmjen5s3s" path="res://assets/background.jpg" id="1_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://ctxciln3n180r" path="res://assets/dirt_vignette.png" id="2_iywne"]
 [ext_resource type="PackedScene" uid="uid://cjkh23m034ae5" path="res://scenes/entities/restaurant.tscn" id="2_lnu2h"]
@@ -8,8 +8,11 @@
 [ext_resource type="Texture2D" uid="uid://byxeu7h8uybbd" path="res://assets/vignette.png" id="3_iywne"]
 [ext_resource type="PackedScene" uid="uid://b54qtlejmix04" path="res://scenes/entities/grid.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://dc2y2ol2bta7p" path="res://scenes/ui/interface.tscn" id="4_lbhrr"]
-[ext_resource type="Script" uid="uid://xtgvke0vgmkb" path="res://src/entities/zombie_spawner.gd" id="6_p57ef"]
-[ext_resource type="PackedScene" uid="uid://bljcnv10d1qcl" path="res://scenes/entities/zombie.tscn" id="9_vtaks"]
+[ext_resource type="Script" path="res://src/entities/zombie_spawner.gd" id="6_p57ef"]
+[ext_resource type="PackedScene" uid="uid://d0b5gw7mxkwvl" path="res://scenes/entities/ghost_wall.tscn" id="9_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://dfok2lgumjruc" path="res://scenes/entities/zombie.tscn" id="9_vtaks"]
+[ext_resource type="Script" uid="uid://p0041iq18ods" path="res://src/entities/ghost_wall.gd" id="11_dinhu"]
+
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_iywne")
@@ -25,21 +28,27 @@ texture = ExtResource("2_iywne")
 metadata/_edit_lock_ = true
 
 [node name="Vignette" type="Sprite2D" parent="."]
+z_index = 3
 scale = Vector2(1.064699, 1.064699)
 texture = ExtResource("3_iywne")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
 [node name="Player" parent="." instance=ExtResource("2_yqjtg")]
+z_index = 1
 position = Vector2(-243, -2)
 
 [node name="Restaurant" parent="." instance=ExtResource("2_lnu2h")]
+z_index = 2
 
 [node name="Grid" parent="." instance=ExtResource("3_lnu2h")]
 
 [node name="ZombieSpawner" type="Node2D" parent="."]
 script = ExtResource("6_p57ef")
 zombie_scene = ExtResource("9_vtaks")
+
+[node name="GhostWall" parent="." instance=ExtResource("9_0tnpc")]
+script = ExtResource("11_dinhu")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
