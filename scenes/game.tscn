@@ -1,12 +1,18 @@
-[gd_scene load_steps=6 format=3 uid="uid://dqc2bqvwxtlfy"]
+[gd_scene load_steps=8 format=3 uid="uid://dqc2bqvwxtlfy"]
 
 [ext_resource type="Script" uid="uid://bl7k2xflj8l67" path="res://scenes/entities/player.gd" id="2_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://diaynbqvmmcr7" path="res://scenes/entities/restaurant.tscn" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://cdwlc4mf8yi3p" path="res://scenes/entities/player.tscn" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://b54qtlejmix04" path="res://scenes/entities/grid.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://bmn4ujrxgtg74" path="res://scenes/zombie.tscn" id="5_iywne"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iywne"]
 radius = 20.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_iywne"]
+vertices = PackedVector2Array(1041, 638.03125, -1021.14844, 644.96094, -1040.8516, -647, 1041, -647)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(1051, 648, -1031, 655, -1051, -657, 1051, -657)])
 
 [node name="Game" type="Node2D"]
 
@@ -22,3 +28,9 @@ shape = SubResource("CircleShape2D_iywne")
 [node name="Restaurant" parent="." instance=ExtResource("2_lnu2h")]
 
 [node name="Grid" parent="." instance=ExtResource("3_lnu2h")]
+
+[node name="Zombie" parent="." instance=ExtResource("5_iywne")]
+position = Vector2(-819, -170)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_iywne")
