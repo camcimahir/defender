@@ -5,7 +5,7 @@ extends Sprite2D
 
 func _process(_delta: float) -> void:
 	var player_grid_cell = Game.get_grid().get_player_grid_cell()
-	if not player_grid_cell.is_building_in_cell():
+	if player_grid_cell and not player_grid_cell.is_building_in_cell():
 		position = Game.get_grid().get_player_grid_cell().position
 
 
