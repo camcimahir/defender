@@ -4,9 +4,9 @@ extends Node2D
 
 # === Config variables ===  
 var spawn_area: Rect2               
-var initial_spawn_delay := 3.0  # Time between first zombies /// we can adjust these 3 variables for spawn speed
-var min_spawn_delay := 0.5 # Minimum time between spawns
-var spawn_decay_rate := 0.95  # Spawn delay decreases each spawn
+var initial_spawn_delay := 4.0  # Time between first zombies /// we can adjust these 3 variables for spawn speed
+var min_spawn_delay := 0.7 # Minimum time between spawns
+var spawn_decay_rate := 1  # Spawn delay decreases each spawn (higher value is slower spawn)
 
 var current_delay := 3.0         
 

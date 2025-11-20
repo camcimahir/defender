@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var move_speed := 120.0 #we should adjust these values
-@export var player_chase_distance := 250.0 
+@export var player_chase_distance := 300.0 
 
 @onready var grid: Grid = Game.get_grid()
 @onready var restaurant: StaticBody2D = Game.get_restaurant()
