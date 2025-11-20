@@ -1,8 +1,12 @@
-[gd_scene load_steps=4 format=3 uid="uid://dqc2bqvwxtlfy"]
+[gd_scene load_steps=6 format=3 uid="uid://dqc2bqvwxtlfy"]
 
-[ext_resource type="PackedScene" uid="uid://cjkh23m034ae5" path="res://scenes/entities/restaurant.tscn" id="2_lnu2h"]
+[ext_resource type="Script" uid="uid://bl7k2xflj8l67" path="res://scenes/entities/player.gd" id="2_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://diaynbqvmmcr7" path="res://scenes/entities/restaurant.tscn" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://cdwlc4mf8yi3p" path="res://scenes/entities/player.tscn" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://b54qtlejmix04" path="res://scenes/entities/grid.tscn" id="3_lnu2h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iywne"]
+radius = 20.0
 
 [node name="Game" type="Node2D"]
 
@@ -10,6 +14,10 @@
 
 [node name="Player" parent="." instance=ExtResource("2_yqjtg")]
 position = Vector2(-243, -2)
+script = ExtResource("2_lbhrr")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CircleShape2D_iywne")
 
 [node name="Restaurant" parent="." instance=ExtResource("2_lnu2h")]
 
