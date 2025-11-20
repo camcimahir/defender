@@ -4,14 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://krmo7pn1sdrp" path="res://assets/wall.png" id="1_wykyb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2ktk7"]
-size = Vector2(239, 42)
+size = Vector2(176, 48)
 
 [node name="Wall" type="StaticBody2D"]
 script = ExtResource("1_2ktk7")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.41568628, 0.25490198, 0.16078432, 1)
 texture = ExtResource("1_wykyb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0.5, -1)
 shape = SubResource("RectangleShape2D_2ktk7")
