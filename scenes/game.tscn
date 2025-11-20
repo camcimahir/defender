@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=3 uid="uid://dqc2bqvwxtlfy"]
 
-[ext_resource type="Script" uid="uid://178c50xrf0je" path="res://src/game.gd" id="1_iywne"]
+[ext_resource type="Script" path="res://src/game.gd" id="1_iywne"]
 [ext_resource type="Texture2D" uid="uid://ui1wmjen5s3s" path="res://assets/background.jpg" id="1_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://ctxciln3n180r" path="res://assets/dirt_vignette.png" id="2_iywne"]
 [ext_resource type="PackedScene" uid="uid://cjkh23m034ae5" path="res://scenes/entities/restaurant.tscn" id="2_lnu2h"]
@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://byxeu7h8uybbd" path="res://assets/vignette.png" id="3_iywne"]
 [ext_resource type="PackedScene" uid="uid://b54qtlejmix04" path="res://scenes/entities/grid.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://dc2y2ol2bta7p" path="res://scenes/ui/interface.tscn" id="4_lbhrr"]
-[ext_resource type="Script" uid="uid://xtgvke0vgmkb" path="res://src/entities/zombie_spawner.gd" id="6_p57ef"]
+[ext_resource type="Script" path="res://src/entities/zombie_spawner.gd" id="6_p57ef"]
 [ext_resource type="PackedScene" uid="uid://bljcnv10d1qcl" path="res://scenes/entities/zombie.tscn" id="9_vtaks"]
 
 [node name="Game" type="Node2D"]

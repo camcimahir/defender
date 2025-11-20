@@ -1,11 +1,12 @@
 extends CharacterBody2D
 
 @export var move_speed := 120.0 #we should adjust these values
-@export var player_chase_distance := 200.0 
+@export var player_chase_distance := 250.0 
 
 @onready var grid: Grid = Game.get_grid()
 @onready var restaurant: StaticBody2D = Game.get_restaurant()
 @onready var player: Player = Game.get_player()
+@onready var sprite := $Sprite2D
 
 
 func _ready():
@@ -37,4 +38,5 @@ func _physics_process(_delta):
 
 	var direction = to_target .normalized()
 	velocity = direction * move_speed
+	sprite.rotation = direction.angle() - PI / 2
 	move_and_slide()

@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://bljcnv10d1qcl"]
 
-[ext_resource type="Script" uid="uid://cfnd4aded1baa" path="res://src/entities/zombie.gd" id="1_frpv3"]
+[ext_resource type="Script" path="res://src/entities/zombie.gd" id="1_frpv3"]
 [ext_resource type="Texture2D" uid="uid://b7j0a304yqle6" path="res://assets/character.png" id="1_ihn6k"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_frpv3"]
