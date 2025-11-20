@@ -19,5 +19,6 @@ static func get_grid() -> Grid:
 
 
 func _create_building(building_prefab: PackedScene) -> void:
-	var new_building = SceneManager.load_scene(grid.get_player_grid_cell(), building_prefab)
+	var player_grid_cell = grid.get_player_grid_cell()
+	var new_building = SceneManager.load_scene(player_grid_cell, building_prefab)
 	new_building.rotation_degrees = ghost_wall.rotation_degrees
