@@ -3,9 +3,10 @@ extends CharacterBody2D
 @export var move_speed := 120.0 #we should adjust these values
 @export var player_chase_distance := 200.0 
 
-@onready var grid := get_tree().get_current_scene().get_node_or_null("Grid")
-@onready var restaurant := get_tree().get_current_scene().get_node_or_null("Restaurant")
-@onready var player := get_tree().get_current_scene().get_node_or_null("Player")
+@onready var grid: Grid = Game.get_grid()
+@onready var restaurant: StaticBody2D = Game.get_restaurant()
+@onready var player: Player = Game.get_player()
+
 
 func _ready():
 	#used these for testing we can remove them
@@ -15,6 +16,7 @@ func _ready():
 		print("[Zombie] WARNING: Restaurant node not found in current scene.")
 	if grid == null:
 		print("[Zombie] INFO: Grid not found.")
+
 
 func _physics_process(_delta):
 	if player == null or restaurant == null:
