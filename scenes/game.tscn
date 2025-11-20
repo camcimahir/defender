@@ -4,10 +4,20 @@
 [ext_resource type="Texture2D" uid="uid://ui1wmjen5s3s" path="res://assets/background.jpg" id="1_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://ctxciln3n180r" path="res://assets/dirt_vignette.png" id="2_iywne"]
 [ext_resource type="PackedScene" uid="uid://cjkh23m034ae5" path="res://scenes/entities/restaurant.tscn" id="2_lnu2h"]
+[ext_resource type="Script" uid="uid://bl7k2xflj8l67" path="res://scenes/entities/player.gd" id="2_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://diaynbqvmmcr7" path="res://scenes/entities/restaurant.tscn" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://cdwlc4mf8yi3p" path="res://scenes/entities/player.tscn" id="2_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://byxeu7h8uybbd" path="res://assets/vignette.png" id="3_iywne"]
-[ext_resource type="PackedScene" uid="uid://b54qtlejmix04" path="res://scenes/entities/grid.tscn" id="3_lnu2h"]
-[ext_resource type="PackedScene" uid="uid://dc2y2ol2bta7p" path="res://scenes/ui/interface.tscn" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://bmn4ujrxgtg74" path="res://scenes/zombie.tscn" id="5_iywne"]
+[ext_resource type="Script" uid="uid://xtgvke0vgmkb" path="res://zombie_spawner.gd" id="6_p57ef"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iywne"]
+radius = 20.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_iywne"]
+vertices = PackedVector2Array(1041, 638.03125, -1021.14844, 644.96094, -1040.8516, -647, 1041, -647)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(1051, 648, -1031, 655, -1051, -657, 1051, -657)])
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_iywne")
@@ -30,11 +40,30 @@ texture = ExtResource("3_iywne")
 
 [node name="Player" parent="." instance=ExtResource("2_yqjtg")]
 position = Vector2(-243, -2)
+script = ExtResource("2_lbhrr")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CircleShape2D_iywne")
 
 [node name="Restaurant" parent="." instance=ExtResource("2_lnu2h")]
+
+[node name="NavAgentRestaurant" type="NavigationAgent2D" parent="Restaurant"]
 
 [node name="Grid" parent="." instance=ExtResource("3_lnu2h")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="Interface" parent="CanvasLayer" instance=ExtResource("4_lbhrr")]
+
+[node name="Zombie" parent="." instance=ExtResource("5_iywne")]
+position = Vector2(-819, -170)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_iywne")
+
+[node name="Node2D" type="Node2D" parent="."]
+visible = false
+top_level = true
+position = Vector2(1, 33)
+scale = Vector2(10000, 10000)
+script = ExtResource("6_p57ef")

@@ -19,5 +19,3 @@ func get_player_grid_cell() -> GridCell:
 
 func _update_player_grid_cell(new_cell: GridCell) -> void:
 	_player_grid_cell = new_cell
-
-
