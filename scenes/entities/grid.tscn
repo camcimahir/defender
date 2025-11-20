@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://c64u3c7s3gy34" path="res://src/entities/grid.gd" id="1_t5fjg"]
 [ext_resource type="PackedScene" uid="uid://cds13ejkglt44" path="res://scenes/entities/grid_cell.tscn" id="2_h1ldl"]
 
-[node name="Grid" type="Node2D"]
+[node name="Grid" type="Node2D" node_paths=PackedStringArray("initial_cell")]
 script = ExtResource("1_t5fjg")
+initial_cell = NodePath("GridCell4")
 
 [node name="GridCell" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-768, 0)
@@ -71,136 +72,136 @@ position = Vector2(960, 192)
 [node name="GridCell22" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-960, 192)
 
-[node name="GridCell45" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell23" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-768, 384)
 
-[node name="GridCell46" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell24" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-576, 384)
 
-[node name="GridCell47" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell25" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-384, 384)
 
-[node name="GridCell48" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell26" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-192, 384)
 
-[node name="GridCell49" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell27" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(0, 384)
 
-[node name="GridCell50" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell28" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(192, 384)
 
-[node name="GridCell51" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell29" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(384, 384)
 
-[node name="GridCell52" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell30" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(576, 384)
 
-[node name="GridCell53" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell31" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(768, 384)
 
-[node name="GridCell54" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell32" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(960, 384)
 
-[node name="GridCell55" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell33" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-960, 384)
 
-[node name="GridCell56" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell34" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-768, 576)
 
-[node name="GridCell57" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell35" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-576, 576)
 
-[node name="GridCell58" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell36" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-384, 576)
 
-[node name="GridCell59" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell37" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-192, 576)
 
-[node name="GridCell60" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell38" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(0, 576)
 
-[node name="GridCell61" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell39" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(192, 576)
 
-[node name="GridCell62" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell40" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(384, 576)
 
-[node name="GridCell63" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell41" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(576, 576)
 
-[node name="GridCell64" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell42" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(768, 576)
 
-[node name="GridCell65" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell43" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(960, 576)
 
-[node name="GridCell66" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell44" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-960, 576)
 
-[node name="GridCell23" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell45" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-768, -192)
 
-[node name="GridCell24" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell46" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-576, -192)
 
-[node name="GridCell25" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell47" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-384, -192)
 
-[node name="GridCell26" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell48" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-192, -192)
 
-[node name="GridCell27" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell49" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(0, -192)
 
-[node name="GridCell28" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell50" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(192, -192)
 
-[node name="GridCell29" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell51" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(384, -192)
 
-[node name="GridCell30" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell52" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(576, -192)
 
-[node name="GridCell31" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell53" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(768, -192)
 
-[node name="GridCell32" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell54" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(960, -192)
 
-[node name="GridCell33" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell55" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-960, -192)
 
-[node name="GridCell34" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell56" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-768, -384)
 
-[node name="GridCell35" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell57" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-576, -384)
 
-[node name="GridCell36" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell58" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-384, -384)
 
-[node name="GridCell37" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell59" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-192, -384)
 
-[node name="GridCell38" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell60" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(0, -384)
 
-[node name="GridCell39" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell61" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(192, -384)
 
-[node name="GridCell40" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell62" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(384, -384)
 
-[node name="GridCell41" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell63" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(576, -384)
 
-[node name="GridCell42" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell64" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(768, -384)
 
-[node name="GridCell43" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell65" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(960, -384)
 
-[node name="GridCell44" parent="." instance=ExtResource("2_h1ldl")]
+[node name="GridCell66" parent="." instance=ExtResource("2_h1ldl")]
 position = Vector2(-960, -384)
 
 [node name="GridCell67" parent="." instance=ExtResource("2_h1ldl")]

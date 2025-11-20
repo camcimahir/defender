@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://cd2ioejoesir3"]
+
+[ext_resource type="Script" uid="uid://8kv0dkytnwxp" path="res://src/entities/wall.gd" id="1_2ktk7"]
+[ext_resource type="Texture2D" uid="uid://krmo7pn1sdrp" path="res://assets/wall.png" id="1_wykyb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ktk7"]
+size = Vector2(239, 42)
+
+[node name="Wall" type="StaticBody2D"]
+script = ExtResource("1_2ktk7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_wykyb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, -1)
+shape = SubResource("RectangleShape2D_2ktk7")

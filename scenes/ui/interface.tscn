@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://dc2y2ol2bta7p"]
+
+[ext_resource type="PackedScene" uid="uid://h6hvw0uoo1n8" path="res://scenes/ui/components/create_wall_button.tscn" id="1_nv1a2"]
+[ext_resource type="Script" uid="uid://g2cu6muire0w" path="res://src/ui/interface.gd" id="1_vexwb"]
+
+[node name="Interface" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vexwb")
+
+[node name="CreateWallButton" parent="." instance=ExtResource("1_nv1a2")]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.9
+anchor_bottom = 0.9
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 0.0
+grow_vertical = 0
