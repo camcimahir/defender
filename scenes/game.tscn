@@ -28,6 +28,8 @@ shape = SubResource("CircleShape2D_iywne")
 
 [node name="Restaurant" parent="." instance=ExtResource("2_lnu2h")]
 
+[node name="NavAgentRestaurant" type="NavigationAgent2D" parent="Restaurant"]
+
 [node name="Grid" parent="." instance=ExtResource("3_lnu2h")]
 
 [node name="Zombie" parent="." instance=ExtResource("5_iywne")]
