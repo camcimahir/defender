@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b7j0a304yqle6" path="res://assets/character.png" id="1_ihn6k"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_frpv3"]
-radius = 30.15
+radius = 18.0
 
 [node name="Zombie" type="CharacterBody2D"]
 
@@ -12,4 +12,5 @@ shape = SubResource("CircleShape2D_frpv3")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 modulate = Color(0.22465903, 0.47395194, 0.3011591, 1)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_ihn6k")
