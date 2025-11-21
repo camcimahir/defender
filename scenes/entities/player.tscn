@@ -4,9 +4,7 @@
 [ext_resource type="Script" uid="uid://cn1hpiib1y1ds" path="res://src/entities/player.gd" id="1_08t41"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
-radius = 40.04997
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_08t41"]
+radius = 18.0
 
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_08t41")
@@ -21,4 +19,5 @@ shape = SubResource("CircleShape2D_08t41")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 modulate = Color(0.6060882, 0.4732954, 0.4972453, 1)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_3vyb7")

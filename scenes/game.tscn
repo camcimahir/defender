@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://d0b5gw7mxkwvl" path="res://scenes/entities/ghost_wall.tscn" id="9_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://bljcnv10d1qcl" path="res://scenes/entities/zombie.tscn" id="9_vtaks"]
 [ext_resource type="Script" uid="uid://p0041iq18ods" path="res://src/entities/ghost_wall.gd" id="11_dinhu"]
+[ext_resource type="Script" path="res://src/entities/player.gd" id="5_p57ef"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_iywne")
@@ -36,6 +37,7 @@ texture = ExtResource("3_iywne")
 [node name="Player" parent="." instance=ExtResource("2_yqjtg")]
 z_index = 1
 position = Vector2(-243, -2)
+script = ExtResource("5_p57ef")
 
 [node name="Restaurant" parent="." instance=ExtResource("2_lnu2h")]
 z_index = 2

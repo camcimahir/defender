@@ -3,17 +3,16 @@
 [ext_resource type="Texture2D" uid="uid://b3vx1dgjop4pf" path="res://assets/restaurant.png" id="1_iky63"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qgn8i"]
-
-size = Vector2(343, 256)
+size = Vector2(175, 126)
 
 [node name="Restaurant" type="StaticBody2D"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-
-position = Vector2(0, -17)
+position = Vector2(0, -9)
 
 shape = SubResource("RectangleShape2D_qgn8i")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 modulate = Color(0.4147014, 0.2558391, 0.15962324, 1)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_iky63")
