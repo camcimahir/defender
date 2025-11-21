@@ -2,9 +2,6 @@ class_name SceneManager extends Object
 
 
 static func load_scene(parent: Node, scene: PackedScene) -> Node:
-	if not scene:
-		print("[SCENEMANAGER] load_scene: scene provided is null")
-		return
 	var new_node = scene.instantiate()
 	parent.add_child(new_node)
 	return new_node

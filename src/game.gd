@@ -32,7 +32,8 @@ static func get_restaurant() -> StaticBody2D:
 
 func _create_building(building_prefab: PackedScene) -> void:
 	var player_grid_cell = grid.get_player_grid_cell()
-	var new_building = SceneManager.load_scene(player_grid_cell, building_prefab)
-	new_building.rotation_degrees = ghost_wall.rotation_degrees
-	grid.update_player_grid_cell(null)
-	ghost_wall.position = Vector2.ZERO
+	if player_grid_cell:
+		var new_building = SceneManager.load_scene(player_grid_cell, building_prefab)
+		new_building.rotation_degrees = ghost_wall.rotation_degrees
+		grid.update_player_grid_cell(null)
+		ghost_wall.position = Vector2.ZERO
