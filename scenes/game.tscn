@@ -8,11 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://byxeu7h8uybbd" path="res://assets/vignette.png" id="3_iywne"]
 [ext_resource type="PackedScene" uid="uid://b54qtlejmix04" path="res://scenes/entities/grid.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://dc2y2ol2bta7p" path="res://scenes/ui/interface.tscn" id="4_lbhrr"]
-[ext_resource type="Script" path="res://src/entities/zombie_spawner.gd" id="6_p57ef"]
+[ext_resource type="Script" uid="uid://xtgvke0vgmkb" path="res://src/entities/zombie_spawner.gd" id="6_p57ef"]
 [ext_resource type="PackedScene" uid="uid://d0b5gw7mxkwvl" path="res://scenes/entities/ghost_wall.tscn" id="9_0tnpc"]
-[ext_resource type="PackedScene" uid="uid://dfok2lgumjruc" path="res://scenes/entities/zombie.tscn" id="9_vtaks"]
+[ext_resource type="PackedScene" uid="uid://bljcnv10d1qcl" path="res://scenes/entities/zombie.tscn" id="9_vtaks"]
 [ext_resource type="Script" uid="uid://p0041iq18ods" path="res://src/entities/ghost_wall.gd" id="11_dinhu"]
-
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_iywne")
