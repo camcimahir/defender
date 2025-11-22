@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3 uid="uid://tha62fis6isi"]
+
+[ext_resource type="Texture2D" uid="uid://n8e7cwetrng2" path="res://assets/spotlight_back.png" id="1_yh24c"]
+[ext_resource type="Texture2D" uid="uid://g0m4gw3ir04o" path="res://assets/spotlight_light.png" id="2_dwrva"]
+[ext_resource type="Texture2D" uid="uid://dlojoepohqlni" path="res://assets/spotlight_front.png" id="3_se6h4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c88re"]
+radius = 65.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yh24c"]
+radius = 71.0
+height = 450.0
+
+[node name="Spotlight" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_c88re")
+
+[node name="Back" type="Sprite2D" parent="."]
+texture = ExtResource("1_yh24c")
+
+[node name="Light" type="Sprite2D" parent="."]
+position = Vector2(0, -230)
+texture = ExtResource("2_dwrva")
+
+[node name="Front" type="Sprite2D" parent="."]
+texture = ExtResource("3_se6h4")
+
+[node name="LightArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LightArea"]
+position = Vector2(0, -212)
+shape = SubResource("CapsuleShape2D_yh24c")
+debug_color = Color(0.6168014, 0.64520776, 0.6422277, 0.41960785)
