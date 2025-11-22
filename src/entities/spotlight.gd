@@ -1,0 +1,1 @@
+class_name Spotlight extends StaticBody2D

@@ -1,11 +1,12 @@
-[gd_scene load_steps=7 format=3 uid="uid://dqc2bqvwxtlfy"]
+[gd_scene load_steps=8 format=3 uid="uid://dqc2bqvwxtlfy"]
 
 [ext_resource type="Texture2D" uid="uid://ui1wmjen5s3s" path="res://assets/background.jpg" id="1_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://ctxciln3n180r" path="res://assets/dirt_vignette.png" id="2_iywne"]
 [ext_resource type="PackedScene" uid="uid://diaynbqvmmcr7" path="res://scenes/entities/restaurant.tscn" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://cdwlc4mf8yi3p" path="res://scenes/entities/player.tscn" id="2_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://byxeu7h8uybbd" path="res://assets/vignette.png" id="3_iywne"]
-[ext_resource type="Script" path="res://src/entities/player.gd" id="5_p57ef"]
+[ext_resource type="PackedScene" uid="uid://tha62fis6isi" path="res://scenes/entities/spotlight.tscn" id="6_p57ef"]
+[ext_resource type="PackedScene" uid="uid://bljcnv10d1qcl" path="res://scenes/entities/zombie.tscn" id="7_u5sy4"]
 
 [node name="Game" type="Node2D"]
 
@@ -20,6 +21,7 @@ texture = ExtResource("2_iywne")
 metadata/_edit_lock_ = true
 
 [node name="Vignette" type="Sprite2D" parent="."]
+z_index = 3
 scale = Vector2(1.064699, 1.064699)
 texture = ExtResource("3_iywne")
 
@@ -27,6 +29,11 @@ texture = ExtResource("3_iywne")
 
 [node name="Player" parent="." instance=ExtResource("2_yqjtg")]
 position = Vector2(-243, -2)
-script = ExtResource("5_p57ef")
 
 [node name="Restaurant" parent="." instance=ExtResource("2_lnu2h")]
+
+[node name="Spotlight" parent="." instance=ExtResource("6_p57ef")]
+position = Vector2(213, -4)
+
+[node name="Zombie" parent="." instance=ExtResource("7_u5sy4")]
+position = Vector2(212, -142)

@@ -1,5 +1,6 @@
-[gd_scene load_steps=6 format=3 uid="uid://tha62fis6isi"]
+[gd_scene load_steps=7 format=3 uid="uid://tha62fis6isi"]
 
+[ext_resource type="Script" uid="uid://bwo77ycc876ee" path="res://src/entities/spotlight.gd" id="1_dwrva"]
 [ext_resource type="Texture2D" uid="uid://n8e7cwetrng2" path="res://assets/spotlight_back.png" id="1_yh24c"]
 [ext_resource type="Texture2D" uid="uid://g0m4gw3ir04o" path="res://assets/spotlight_light.png" id="2_dwrva"]
 [ext_resource type="Texture2D" uid="uid://dlojoepohqlni" path="res://assets/spotlight_front.png" id="3_se6h4"]
@@ -12,6 +13,8 @@ radius = 71.0
 height = 450.0
 
 [node name="Spotlight" type="StaticBody2D"]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_dwrva")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_c88re")
@@ -20,10 +23,13 @@ shape = SubResource("CircleShape2D_c88re")
 texture = ExtResource("1_yh24c")
 
 [node name="Light" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.5882353)
+z_index = 1
 position = Vector2(0, -230)
 texture = ExtResource("2_dwrva")
 
 [node name="Front" type="Sprite2D" parent="."]
+z_index = 2
 texture = ExtResource("3_se6h4")
 
 [node name="LightArea" type="Area2D" parent="."]
