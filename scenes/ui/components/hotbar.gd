@@ -15,6 +15,8 @@ func _ready() -> void:
 	buildings_dict = { 0: wall_prefab, 1: spotlight_prefab, 2: trap_prefab }
 	self.select(currentBuildingIndex)
 	
+	self.set_process_input(false)
+	
 func _process(delta: float) -> void:
 	# Handle scroll wheel inputs to change selected item
 	if Input.is_action_just_pressed("scroll up"):
@@ -29,9 +31,14 @@ func _process(delta: float) -> void:
 			emit_signal("building_swapped", currentBuildingIndex)
 			
 	# Place Building when space bar is pressed
-	if Input.is_action_just_pressed("space"):
+	if Input.is_action_pressed("space"):
 		if buildings_dict[currentBuildingIndex] != null:
-			emit_signal("create_building_button_pressed", buildings_dict[currentBuildingIndex], currentBuildingIndex)
+			emit_signal("create_building_button_pressed", buildings_dict[currentBuildingIndex])
 		else:
 			print(buildings_dict[currentBuildingIndex])
 			print("buildings_dict[currentBuildingIndex] came out as whatever was printed right above this")
+
+
+func _on_item_selected(index: int) -> void:
+	currentBuildingIndex = index
+	emit_signal("building_swapped", currentBuildingIndex)

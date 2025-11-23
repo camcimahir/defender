@@ -28,3 +28,5 @@ item_2/icon = ExtResource("3_sn355")
 script = ExtResource("4_1p3bd")
 wall_prefab = ExtResource("5_m5w25")
 spotlight_prefab = ExtResource("6_u8ero")
+
+[connection signal="item_selected" from="." to="." method="_on_item_selected"]

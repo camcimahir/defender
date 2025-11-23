@@ -6,6 +6,8 @@ var buildings_dict: Dictionary = {}
 
 func _ready() -> void:
 	buildings_dict = { 0: $Wall, 1: $Spotlight, 2: $Trap }
+	
+	_change_ghost(0)
 
 func _process(_delta: float) -> void:
 	var player_grid_cell = Game.get_grid().get_player_grid_cell()
@@ -21,9 +23,9 @@ func _input(event: InputEvent) -> void:
 
 func _change_ghost(ghost_index: int):
 	for child: Sprite2D in self.get_children():
-		print(child)
-		print(" == ")
-		print(buildings_dict[ghost_index])
+		#print(child)
+		#print(" == ")
+		#print(buildings_dict[ghost_index])
 		if child == buildings_dict[ghost_index]:
 			child.visible = true
 		else:
