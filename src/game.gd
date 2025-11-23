@@ -14,7 +14,7 @@ func _ready() -> void:
 	restaurant = get_node("Restaurant")
 
 	for child in interface.get_children():
-		if child is CreateBuildingButton:
+		if child is CreateBuildingButton || Hotbar:
 			child.create_building_button_pressed.connect(_create_building.bind())
 
 

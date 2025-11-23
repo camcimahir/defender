@@ -1,0 +1,34 @@
+class_name Hotbar extends ItemList
+
+@export var wall_prefab: PackedScene
+@export var spotlight_prefab: PackedScene
+@export var trap_prefab: PackedScene
+
+var buildings_dict: Dictionary = {}
+var currentBuildingIndex: int = 0
+
+signal create_building_button_pressed
+
+
+func _ready() -> void:
+	buildings_dict = { 0: wall_prefab, 1: spotlight_prefab, 2: trap_prefab }
+	self.select(currentBuildingIndex)
+	
+func _process(delta: float) -> void:
+	# Handle scroll wheel inputs to change selected item
+	if Input.is_action_just_pressed("scroll up"):
+		if currentBuildingIndex > 0:
+			currentBuildingIndex -= 1
+			self.select(currentBuildingIndex)
+	if Input.is_action_just_pressed("scroll down"):
+		if currentBuildingIndex < 2 : 
+			currentBuildingIndex += 1
+			self.select(currentBuildingIndex)
+			
+	# Place Building when space bar is pressed
+	if Input.is_action_just_pressed("space"):
+		if buildings_dict[currentBuildingIndex] != null:
+			emit_signal("create_building_button_pressed", buildings_dict[currentBuildingIndex])
+		else:
+			print(currentBuildingIndex)
+			print("buildings_dict[currentBuildingIndex] came out as null")
