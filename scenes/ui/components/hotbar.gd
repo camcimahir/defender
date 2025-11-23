@@ -8,6 +8,7 @@ var buildings_dict: Dictionary = {}
 var currentBuildingIndex: int = 0
 
 signal create_building_button_pressed
+signal building_swapped
 
 
 func _ready() -> void:
@@ -20,15 +21,17 @@ func _process(delta: float) -> void:
 		if currentBuildingIndex > 0:
 			currentBuildingIndex -= 1
 			self.select(currentBuildingIndex)
+			emit_signal("building_swapped", currentBuildingIndex)
 	if Input.is_action_just_pressed("scroll down"):
 		if currentBuildingIndex < 2 : 
 			currentBuildingIndex += 1
 			self.select(currentBuildingIndex)
+			emit_signal("building_swapped", currentBuildingIndex)
 			
 	# Place Building when space bar is pressed
 	if Input.is_action_just_pressed("space"):
 		if buildings_dict[currentBuildingIndex] != null:
-			emit_signal("create_building_button_pressed", buildings_dict[currentBuildingIndex])
+			emit_signal("create_building_button_pressed", buildings_dict[currentBuildingIndex], currentBuildingIndex)
 		else:
-			print(currentBuildingIndex)
-			print("buildings_dict[currentBuildingIndex] came out as null")
+			print(buildings_dict[currentBuildingIndex])
+			print("buildings_dict[currentBuildingIndex] came out as whatever was printed right above this")
