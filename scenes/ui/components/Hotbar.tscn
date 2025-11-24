@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://cf4yqoj7u72v4"]
+[gd_scene load_steps=8 format=3 uid="uid://cf4yqoj7u72v4"]
 
 [ext_resource type="Texture2D" uid="uid://krmo7pn1sdrp" path="res://assets/wall.png" id="1_nd0qf"]
 [ext_resource type="Texture2D" uid="uid://dlojoepohqlni" path="res://assets/spotlight_front.png" id="2_1p3bd"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://j63ou3nebdw0" path="res://scenes/ui/components/hotbar.gd" id="4_1p3bd"]
 [ext_resource type="PackedScene" uid="uid://cd2ioejoesir3" path="res://scenes/entities/wall.tscn" id="5_m5w25"]
 [ext_resource type="PackedScene" uid="uid://tha62fis6isi" path="res://scenes/entities/spotlight.tscn" id="6_u8ero"]
+[ext_resource type="PackedScene" uid="uid://dk5ai0dejxwvl" path="res://scenes/entities/trap.tscn" id="7_u8ero"]
 
 [node name="Hotbar" type="ItemList"]
 anchors_preset = 7
@@ -28,5 +29,6 @@ item_2/icon = ExtResource("3_sn355")
 script = ExtResource("4_1p3bd")
 wall_prefab = ExtResource("5_m5w25")
 spotlight_prefab = ExtResource("6_u8ero")
+trap_prefab = ExtResource("7_u8ero")
 
 [connection signal="item_selected" from="." to="." method="_on_item_selected"]

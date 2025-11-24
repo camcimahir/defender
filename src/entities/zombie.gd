@@ -1,4 +1,4 @@
-extends CharacterBody2D
+class_name Zombie extends CharacterBody2D
 
 @export var move_speed := 120.0 #we should adjust these values
 @export var player_chase_distance := 300.0 
@@ -40,3 +40,9 @@ func _physics_process(_delta):
 	velocity = direction * move_speed
 	sprite.rotation = direction.angle() - PI / 2
 	move_and_slide()
+
+# Change this function to change what happens when the zombie dies
+# If you want to make the zombie not insta-die, you'll have to change this too
+func kill():
+	queue_free()
+	
