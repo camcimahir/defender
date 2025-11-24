@@ -19,12 +19,12 @@ func _ready() -> void:
 	
 func _process(delta: float) -> void:
 	# Handle scroll wheel inputs to change selected item
-	if Input.is_action_just_pressed("scroll up"):
+	if Input.is_action_just_pressed("Hotbar Down"):
 		if currentBuildingIndex > 0:
 			currentBuildingIndex -= 1
 			self.select(currentBuildingIndex)
 			emit_signal("building_swapped", currentBuildingIndex)
-	if Input.is_action_just_pressed("scroll down"):
+	if Input.is_action_just_pressed("Hotbar Up"):
 		if currentBuildingIndex < 2 : 
 			currentBuildingIndex += 1
 			self.select(currentBuildingIndex)
