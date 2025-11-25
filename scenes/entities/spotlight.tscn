@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://tha62fis6isi"]
+[gd_scene load_steps=8 format=3 uid="uid://tha62fis6isi"]
 
 [ext_resource type="Script" uid="uid://bwo77ycc876ee" path="res://src/entities/spotlight.gd" id="1_dwrva"]
 [ext_resource type="Texture2D" uid="uid://n8e7cwetrng2" path="res://assets/spotlight_back.png" id="1_yh24c"]
@@ -12,9 +12,13 @@ radius = 65.0
 radius = 71.0
 height = 450.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_dwrva"]
+radius = 134.23859
+
 [node name="Spotlight" type="StaticBody2D"]
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_dwrva")
+Speed_Debuff = 0.25
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_c88re")
@@ -23,7 +27,6 @@ shape = SubResource("CircleShape2D_c88re")
 texture = ExtResource("1_yh24c")
 
 [node name="Light" type="Sprite2D" parent="."]
-modulate = Color(1, 1, 1, 0.5882353)
 z_index = 1
 position = Vector2(0, -230)
 texture = ExtResource("2_dwrva")
@@ -33,8 +36,33 @@ z_index = 2
 texture = ExtResource("3_se6h4")
 
 [node name="LightArea" type="Area2D" parent="."]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LightArea"]
 position = Vector2(0, -212)
 shape = SubResource("CapsuleShape2D_yh24c")
 debug_color = Color(0.6168014, 0.64520776, 0.6422277, 0.41960785)
+
+[node name="InteractTrigger" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractTrigger"]
+shape = SubResource("CircleShape2D_dwrva")
+
+[node name="Label" type="Label" parent="InteractTrigger"]
+offset_left = -92.0
+offset_top = 66.0
+offset_right = 102.0
+offset_bottom = 136.0
+theme_override_font_sizes/font_size = 51
+text = "Interact"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stun Timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="body_entered" from="LightArea" to="." method="_on_light_area_body_entered"]
+[connection signal="body_exited" from="LightArea" to="." method="_on_light_area_body_exited"]
+[connection signal="body_entered" from="InteractTrigger" to="." method="_on_interact_trigger_body_entered"]
+[connection signal="body_exited" from="InteractTrigger" to="." method="_on_interact_trigger_body_exited"]

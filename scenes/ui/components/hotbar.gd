@@ -31,7 +31,7 @@ func _process(delta: float) -> void:
 			emit_signal("building_swapped", currentBuildingIndex)
 			
 	# Place Building when space bar is pressed
-	if Input.is_action_pressed("space"):
+	if Input.is_action_just_pressed("Place Building"):
 		if buildings_dict[currentBuildingIndex] != null:
 			emit_signal("create_building_button_pressed", buildings_dict[currentBuildingIndex])
 		else:

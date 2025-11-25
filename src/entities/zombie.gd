@@ -8,6 +8,8 @@ class_name Zombie extends CharacterBody2D
 @onready var player: Player = Game.get_player()
 @onready var sprite := $Sprite2D
 
+var move_speed_multiplier: float = 1.0
+var is_stunned: float = false
 
 func _ready():
 	#used these for testing we can remove them
@@ -37,7 +39,7 @@ func _physics_process(_delta):
 		return
 
 	var direction = to_target .normalized()
-	velocity = direction * move_speed
+	velocity = direction * (move_speed * move_speed_multiplier)
 	sprite.rotation = direction.angle() - PI / 2
 	move_and_slide()
 
