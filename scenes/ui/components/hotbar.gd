@@ -24,9 +24,17 @@ func _process(delta: float) -> void:
 			currentBuildingIndex -= 1
 			self.select(currentBuildingIndex)
 			emit_signal("building_swapped", currentBuildingIndex)
+		else:
+			currentBuildingIndex = 2
+			self.select(currentBuildingIndex)
+			emit_signal("building_swapped", currentBuildingIndex)
 	if Input.is_action_just_pressed("Hotbar Up"):
 		if currentBuildingIndex < 2 : 
 			currentBuildingIndex += 1
+			self.select(currentBuildingIndex)
+			emit_signal("building_swapped", currentBuildingIndex)
+		else:
+			currentBuildingIndex = 0
 			self.select(currentBuildingIndex)
 			emit_signal("building_swapped", currentBuildingIndex)
 			
