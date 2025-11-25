@@ -17,6 +17,7 @@ func _ready() -> void:
 	Light_Beam.visible = false
 	is_on = false
 	Interact_Text.visible = false
+	# comment lol
 	
 func _process(delta: float) -> void:
 	# If on and not stunned, slow the zombies down
