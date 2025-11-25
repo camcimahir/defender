@@ -1,4 +1,4 @@
-class_name Spotlight extends StaticBody2D
+class_name Spotlight extends Building
 
 @export var Speed_Debuff: float
 
@@ -27,25 +27,26 @@ func _process(delta: float) -> void:
 			else:
 				zombie.move_speed_multiplier = 1.0
 	
-	if Input.is_action_just_pressed("Interact"):	
-		if !is_on:
-			# Turn Light On
-			Light_Beam.visible = true
-			is_on = true
-			
-			# Handle zombie stunning
-			for zombie: Zombie in zombies_in_spotlight:
-				zombie.move_speed_multiplier = 0.0
-				zombie.is_stunned = true
-			Stun_Timer.start()
-			await Stun_Timer.timeout
-			for zombie: Zombie in zombies_in_spotlight:
-				zombie.move_speed_multiplier = 1.0
-				zombie.is_stunned = false
-		else:
-			# Turn Light Off
-			Light_Beam.visible = false
-			is_on = false
+	if Input.is_action_just_pressed("Interact"):
+		if is_player_in_reach:
+			if !is_on:
+				# Turn Light On
+				Light_Beam.visible = true
+				is_on = true
+				
+				# Handle zombie stunning
+				for zombie: Zombie in zombies_in_spotlight:
+					zombie.move_speed_multiplier = 0.0
+					zombie.is_stunned = true
+				Stun_Timer.start()
+				await Stun_Timer.timeout
+				for zombie: Zombie in zombies_in_spotlight:
+					zombie.move_speed_multiplier = 1.0
+					zombie.is_stunned = false
+			else:
+				# Turn Light Off
+				Light_Beam.visible = false
+				is_on = false
 
 func _on_light_area_body_entered(body: Node2D) -> void:
 	if body is Zombie:
