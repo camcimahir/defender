@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://d0b5gw7mxkwvl"]
 
-[ext_resource type="Script" uid="uid://20n21qlvhq20" path="res://scenes/entities/ghost_building.gd" id="1_cijeq"]
+[ext_resource type="Script" uid="uid://20n21qlvhq20" path="res://src/entities/ghost_building.gd" id="1_cijeq"]
 [ext_resource type="Texture2D" uid="uid://krmo7pn1sdrp" path="res://assets/wall.png" id="1_x8jjc"]
 [ext_resource type="Texture2D" uid="uid://24v6fj6su8xu" path="res://assets/temp_trap_untriggered.png" id="2_nioxw"]
 [ext_resource type="Texture2D" uid="uid://dlojoepohqlni" path="res://assets/spotlight_front.png" id="3_cijeq"]

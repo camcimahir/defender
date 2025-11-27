@@ -9,10 +9,10 @@ size = Vector2(175, 126)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -9)
-
 shape = SubResource("RectangleShape2D_qgn8i")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 modulate = Color(0.4147014, 0.2558391, 0.15962324, 1)
+z_index = 2
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_iky63")

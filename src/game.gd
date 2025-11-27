@@ -41,4 +41,4 @@ func _create_building(building_prefab: PackedScene) -> void:
 		var new_building = SceneManager.load_scene(player_grid_cell, building_prefab)
 		new_building.rotation_degrees = ghost_building.rotation_degrees
 		grid.update_player_grid_cell(null)
-		ghost_building.position = Vector2.ZERO
+		ghost_building.visible = false;
