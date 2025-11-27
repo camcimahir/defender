@@ -1,0 +1,43 @@
+class_name Game extends Node
+
+@onready var interface: Control = $CanvasLayer/Interface
+@onready var ghost_building: Node2D = $Ghost
+
+static var grid: Grid
+static var player: Player
+static var restaurant: StaticBody2D
+
+
+func _ready() -> void:
+	grid = get_node("Grid")
+	player = get_node("Player")
+	restaurant = get_node("Restaurant")
+
+	for child in interface.get_children():
+		if child is Hotbar:
+			child.create_building_button_pressed.connect(_create_building.bind())
+			child.building_swapped.connect(_swap_building.bind())
+
+
+static func get_grid() -> Grid:
+	return grid
+
+
+static func get_player() -> Player:
+	return player
+
+
+static func get_restaurant() -> StaticBody2D:
+	return restaurant
+	
+func _swap_building(ghost_building_index: int):
+	ghost_building._change_ghost(ghost_building_index)
+	
+
+func _create_building(building_prefab: PackedScene) -> void:
+	var player_grid_cell = grid.get_player_grid_cell()
+	if player_grid_cell:
+		var new_building = SceneManager.load_scene(player_grid_cell, building_prefab)
+		new_building.set_angle(ghost_building.rotation_degrees)
+		grid.update_player_grid_cell(null)
+		ghost_building.visible = false;
