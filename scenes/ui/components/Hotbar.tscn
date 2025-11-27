@@ -1,12 +1,36 @@
-[gd_scene load_steps=8 format=3 uid="uid://cf4yqoj7u72v4"]
+[gd_scene load_steps=17 format=3 uid="uid://cf4yqoj7u72v4"]
 
 [ext_resource type="Texture2D" uid="uid://krmo7pn1sdrp" path="res://assets/wall.png" id="1_nd0qf"]
 [ext_resource type="Texture2D" uid="uid://dlojoepohqlni" path="res://assets/spotlight_front.png" id="2_1p3bd"]
-[ext_resource type="Texture2D" uid="uid://cy3ioh1wpxaeb" path="res://assets/temp_trap_triggered.png" id="3_sn355"]
-[ext_resource type="Script" uid="uid://j63ou3nebdw0" path="res://scenes/ui/components/hotbar.gd" id="4_1p3bd"]
+[ext_resource type="Texture2D" uid="uid://bf1lfs5yy72u5" path="res://assets/trap_untriggered.png" id="3_u8ero"]
+[ext_resource type="Script" uid="uid://j63ou3nebdw0" path="res://src/ui/components/hotbar.gd" id="4_1p3bd"]
 [ext_resource type="PackedScene" uid="uid://cd2ioejoesir3" path="res://scenes/entities/wall.tscn" id="5_m5w25"]
 [ext_resource type="PackedScene" uid="uid://tha62fis6isi" path="res://scenes/entities/spotlight.tscn" id="6_u8ero"]
 [ext_resource type="PackedScene" uid="uid://dk5ai0dejxwvl" path="res://scenes/entities/trap.tscn" id="7_u8ero"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u8ero"]
+bg_color = Color(0.49803922, 0.38039216, 0.3019608, 0.27450982)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u8ero"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfd67"]
+bg_color = Color(0.7019608, 0.56078434, 0.47058824, 0.11764706)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ypymi"]
+bg_color = Color(0.7019608, 0.56078434, 0.47058824, 0.27450982)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qisot"]
+bg_color = Color(0.7019608, 0.56078434, 0.47058824, 0.27450982)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j632e"]
+bg_color = Color(0.7003151, 0.56102633, 0.4690075, 0.27450982)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mbece"]
+bg_color = Color(0.7019608, 0.56078434, 0.47058824, 0.27450982)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j632e"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jdeq7"]
 
 [node name="Hotbar" type="ItemList"]
 anchors_preset = 7
@@ -14,18 +38,29 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -163.75
-offset_top = -126.0
-offset_right = 163.75
-offset_bottom = -10.0
+offset_left = -156.0
+offset_top = -146.0
+offset_right = 156.0
+offset_bottom = -42.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_u8ero")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_u8ero")
+theme_override_styles/hovered = SubResource("StyleBoxFlat_mfd67")
+theme_override_styles/hovered_selected = SubResource("StyleBoxFlat_ypymi")
+theme_override_styles/hovered_selected_focus = SubResource("StyleBoxFlat_qisot")
+theme_override_styles/selected = SubResource("StyleBoxFlat_j632e")
+theme_override_styles/selected_focus = SubResource("StyleBoxFlat_mbece")
+theme_override_styles/cursor_unfocused = SubResource("StyleBoxEmpty_j632e")
+theme_override_styles/cursor = SubResource("StyleBoxEmpty_jdeq7")
+auto_width = true
+auto_height = true
 item_count = 3
 max_columns = 4
 fixed_icon_size = Vector2i(100, 100)
 item_0/icon = ExtResource("1_nd0qf")
 item_1/icon = ExtResource("2_1p3bd")
-item_2/icon = ExtResource("3_sn355")
+item_2/icon = ExtResource("3_u8ero")
 script = ExtResource("4_1p3bd")
 wall_prefab = ExtResource("5_m5w25")
 spotlight_prefab = ExtResource("6_u8ero")

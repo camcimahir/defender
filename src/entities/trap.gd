@@ -11,9 +11,7 @@ var zombies_in_trap: Array = []
 
 func _ready() -> void:
 	Triggered_Trap_Sprite.visible = false
-	
-func _process(delta: float) -> void:
-	pass
+
 
 func _on_cooldown_timer_timeout() -> void:
 	Untriggered_Trap_Sprite.visible = true

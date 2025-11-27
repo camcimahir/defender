@@ -5,43 +5,20 @@
 [ext_resource type="Texture2D" uid="uid://g0m4gw3ir04o" path="res://assets/spotlight_light.png" id="2_dwrva"]
 [ext_resource type="Texture2D" uid="uid://dlojoepohqlni" path="res://assets/spotlight_front.png" id="3_se6h4"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_c88re"]
-radius = 65.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_dwrva"]
+radius = 134.23859
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yh24c"]
 radius = 71.0
 height = 450.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_dwrva"]
-radius = 134.23859
+[sub_resource type="CircleShape2D" id="CircleShape2D_c88re"]
+radius = 65.0
 
 [node name="Spotlight" type="StaticBody2D"]
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_dwrva")
 Speed_Debuff = 0.25
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CircleShape2D_c88re")
-
-[node name="Back" type="Sprite2D" parent="."]
-texture = ExtResource("1_yh24c")
-
-[node name="Light" type="Sprite2D" parent="."]
-z_index = 1
-position = Vector2(0, -230)
-texture = ExtResource("2_dwrva")
-
-[node name="Front" type="Sprite2D" parent="."]
-z_index = 2
-texture = ExtResource("3_se6h4")
-
-[node name="LightArea" type="Area2D" parent="."]
-visible = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LightArea"]
-position = Vector2(0, -212)
-shape = SubResource("CapsuleShape2D_yh24c")
-debug_color = Color(0.6168014, 0.64520776, 0.6422277, 0.41960785)
 
 [node name="InteractTrigger" type="Area2D" parent="."]
 
@@ -62,7 +39,32 @@ vertical_alignment = 1
 wait_time = 3.0
 one_shot = true
 
-[connection signal="body_entered" from="LightArea" to="." method="_on_light_area_body_entered"]
-[connection signal="body_exited" from="LightArea" to="." method="_on_light_area_body_exited"]
+[node name="Pivot" type="Node2D" parent="."]
+
+[node name="Back" type="Sprite2D" parent="Pivot"]
+texture = ExtResource("1_yh24c")
+
+[node name="Light" type="Sprite2D" parent="Pivot"]
+z_index = 1
+position = Vector2(0, -230)
+texture = ExtResource("2_dwrva")
+
+[node name="Front" type="Sprite2D" parent="Pivot"]
+z_index = 2
+texture = ExtResource("3_se6h4")
+
+[node name="LightArea" type="Area2D" parent="Pivot"]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/LightArea"]
+position = Vector2(0, -212)
+shape = SubResource("CapsuleShape2D_yh24c")
+debug_color = Color(0.6168014, 0.64520776, 0.6422277, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_c88re")
+
 [connection signal="body_entered" from="InteractTrigger" to="." method="_on_interact_trigger_body_entered"]
 [connection signal="body_exited" from="InteractTrigger" to="." method="_on_interact_trigger_body_exited"]
+[connection signal="body_entered" from="Pivot/LightArea" to="." method="_on_light_area_body_entered"]
+[connection signal="body_exited" from="Pivot/LightArea" to="." method="_on_light_area_body_exited"]

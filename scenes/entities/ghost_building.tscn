@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://20n21qlvhq20" path="res://src/entities/ghost_building.gd" id="1_cijeq"]
 [ext_resource type="Texture2D" uid="uid://krmo7pn1sdrp" path="res://assets/wall.png" id="1_x8jjc"]
-[ext_resource type="Texture2D" uid="uid://24v6fj6su8xu" path="res://assets/temp_trap_untriggered.png" id="2_nioxw"]
 [ext_resource type="Texture2D" uid="uid://dlojoepohqlni" path="res://assets/spotlight_front.png" id="3_cijeq"]
+[ext_resource type="Texture2D" uid="uid://bf1lfs5yy72u5" path="res://assets/trap_untriggered.png" id="3_p8r80"]
 
 [node name="Ghost" type="Node2D"]
 scale = Vector2(0.5, 0.5)
@@ -15,7 +15,7 @@ texture = ExtResource("1_x8jjc")
 
 [node name="Trap" type="Sprite2D" parent="."]
 modulate = Color(0, 0.6, 0.6039216, 0.39215687)
-texture = ExtResource("2_nioxw")
+texture = ExtResource("3_p8r80")
 
 [node name="Spotlight" type="Sprite2D" parent="."]
 modulate = Color(0, 0.6, 0.6039216, 0.39215687)

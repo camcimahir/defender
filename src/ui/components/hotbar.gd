@@ -17,7 +17,7 @@ func _ready() -> void:
 	
 	self.set_process_input(false)
 	
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	# Handle scroll wheel inputs to change selected item
 	if Input.is_action_just_pressed("Hotbar Down"):
 		if currentBuildingIndex > 0:

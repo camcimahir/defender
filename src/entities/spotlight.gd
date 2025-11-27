@@ -2,8 +2,8 @@ class_name Spotlight extends Building
 
 @export var Speed_Debuff: float
 
-@onready var Light_Hitbox: Area2D = $LightArea
-@onready var Light_Beam: Sprite2D = $Light
+@onready var Light_Hitbox: Area2D = $Pivot/LightArea
+@onready var Light_Beam: Sprite2D = $Pivot/Light
 @onready var Interact_Trigger: Area2D = $InteractTrigger
 @onready var Interact_Text: Label = $InteractTrigger/Label
 @onready var Stun_Timer: Timer = $"Stun Timer"
@@ -19,7 +19,7 @@ func _ready() -> void:
 	Interact_Text.visible = false
 	# comment lol
 	
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	# If on and not stunned, slow the zombies down
 	for zombie: Zombie in zombies_in_spotlight:
 		if !zombie.is_stunned:
