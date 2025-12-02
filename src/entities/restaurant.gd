@@ -8,6 +8,8 @@ extends Node
 
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _collider: CollisionShape2D = $CollisionShape2D
+@onready var rubbleSound := $rubbleSound
+@onready var explosionSound := $explosion
 
 var _health: int
 var _damage_cooldown: float
@@ -15,6 +17,9 @@ var _is_damageable: bool = false
 var _attacking_zombies: Array[Zombie]
 
 signal destroyed
+var isHalf: bool = false #detect if sound should be played
+var isHalf2: bool = false
+var isRubble: bool = false
 
 
 func _ready() -> void:
@@ -35,18 +40,29 @@ func _process(delta: float) -> void:
 	elif !Game.is_game_over():
 		emit_signal("destroyed")
 
+
+
 func _get_damaged() -> void:
 	if _health > 0:
 		_is_damageable = false
 		_health -= 1
 		if _health < max_health:
 			_sprite.texture = damaged_texture1
-		if _health < max_health / 2:
+			if isHalf == false:
+				rubbleSound.play()
+			isHalf = true;
+		if _health < max_health / 2.0:
 			_sprite.texture = damaged_texture2
+			if isHalf2 == false:
+				rubbleSound.play()
+			isHalf2 = true;
 		if _health == 0:
 			_sprite.texture = rubble_texture
 			_collider.disabled = true
 			_sprite.z_index = 0
+			if isRubble == false:
+				explosionSound.play()
+			isRubble = true;
 			
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
