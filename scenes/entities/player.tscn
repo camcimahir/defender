@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://cdwlc4mf8yi3p"]
+[gd_scene load_steps=6 format=3 uid="uid://cdwlc4mf8yi3p"]
 
 [ext_resource type="Texture2D" uid="uid://b7j0a304yqle6" path="res://assets/character.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://cn1hpiib1y1ds" path="res://src/entities/player.gd" id="1_08t41"]
+[ext_resource type="PackedScene" uid="uid://c1u0ckars7iwj" path="res://scenes/ui/components/PlayerHealth.tscn" id="3_1ie0h"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
 radius = 18.0
@@ -23,3 +24,7 @@ shape = SubResource("CircleShape2D_08t41")
 modulate = Color(0.6060882, 0.4732954, 0.4972453, 1)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_3vyb7")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PlayerHealth" parent="CanvasLayer" instance=ExtResource("3_1ie0h")]
