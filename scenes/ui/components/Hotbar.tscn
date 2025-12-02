@@ -68,5 +68,22 @@ trap_prefab = ExtResource("7_u8ero")
 wall_cooldown = 1.0
 spotlight_cooldown = 4.0
 trap_cooldown = 7.0
+wall_ammount = 10
+spotlight_ammount = 3
+trap_ammount = 4
+
+[node name="Wall Refresh Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="Spotlight Refresh Timer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="Trap Refresh Timer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
 
 [connection signal="item_selected" from="." to="." method="_on_item_selected"]
+[connection signal="timeout" from="Wall Refresh Timer" to="." method="_on_wall_refresh_timer_timeout"]
+[connection signal="timeout" from="Spotlight Refresh Timer" to="." method="_on_spotlight_refresh_timer_timeout"]
+[connection signal="timeout" from="Trap Refresh Timer" to="." method="_on_trap_refresh_timer_timeout"]
