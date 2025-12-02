@@ -35,7 +35,6 @@ func _process(delta: float) -> void:
 	elif !Game.is_game_over():
 		emit_signal("destroyed")
 
-
 func _get_damaged() -> void:
 	if _health > 0:
 		_is_damageable = false
@@ -52,6 +51,9 @@ func _get_damaged() -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Zombie:
+		print(_health)
+		var knockback_direction = (body.global_position - Vector2(0, 0)).normalized()
+		body.apply_knockback(knockback_direction, 1000.0, 0.12)
 		if _attacking_zombies.find(body) == -1:
 			_attacking_zombies.append(body)
 
@@ -61,4 +63,4 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 		var index = _attacking_zombies.find(body)
 		if index != -1:
 			_attacking_zombies.remove_at(index)
-
+			

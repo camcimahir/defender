@@ -62,6 +62,5 @@ func kill():
 	queue_free()
 	
 func apply_knockback(direction: Vector2, force: float, knockback_duration: float) -> void:
-	print("applying knockback")
 	knockback = direction * force
 	knockback_timer = knockback_duration
