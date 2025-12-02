@@ -5,6 +5,9 @@ var grid_container: GridContainer
 
 @export var max_health: int = 5;
 
+signal dead
+
+
 func _ready() -> void:
 	heart = $GridContainer/TextureRect
 	grid_container = $GridContainer
@@ -13,10 +16,11 @@ func _ready() -> void:
 	for i in max_health - 1:
 		var clone = heart.duplicate()
 		grid_container.add_child(clone)
-	
+
+
 func take_damage():
 	if (grid_container.get_child_count() > 0):
 		grid_container.get_child(grid_container.get_child_count() - 1).queue_free()
 	
 	if grid_container.get_child_count() == 0:
-		pass # Implement going to the game over screen
+		emit_signal("dead")

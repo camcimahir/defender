@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://c1u0ckars7iwj"]
 
 [ext_resource type="Script" uid="uid://b4iwysyuqy1tg" path="res://src/ui/player_health.gd" id="1_rbt7d"]
-[ext_resource type="Texture2D" uid="uid://dydgogxlinxvt" path="res://assets/temp_heart.png" id="1_sapvt"]
+[ext_resource type="Texture2D" uid="uid://b7msb287nrpfn" path="res://assets/heart.png" id="2_rbt7d"]
 
 [node name="PlayerHealth" type="Control"]
 layout_mode = 3
@@ -31,8 +31,9 @@ offset_bottom = 1055.0
 columns = 5
 
 [node name="TextureRect" type="TextureRect" parent="GridContainer"]
+modulate = Color(1, 0, 0, 1)
 custom_minimum_size = Vector2(71, 71)
 layout_mode = 2
-texture = ExtResource("1_sapvt")
+texture = ExtResource("2_rbt7d")
 expand_mode = 1
 stretch_mode = 5

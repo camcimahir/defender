@@ -1,5 +1,6 @@
 extends Node
 
+@export var damaged_texture0: Texture
 @export var damaged_texture1: Texture
 @export var damaged_texture2: Texture
 @export var rubble_texture: Texture
@@ -8,11 +9,15 @@ extends Node
 
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _collider: CollisionShape2D = $CollisionShape2D
+@onready var rubbleSound := $rubbleSound
+@onready var explosionSound := $explosion
 
 var _health: int
 var _damage_cooldown: float
 var _is_damageable: bool = false
 var _attacking_zombies: Array[Zombie]
+
+signal destroyed
 
 
 func _ready() -> void:
@@ -30,7 +35,9 @@ func _process(delta: float) -> void:
 		elif _attacking_zombies.size() > 0:
 			for zombie in _attacking_zombies:
 				_get_damaged()
-				
+	elif !Game.is_game_over():
+		emit_signal("destroyed")
+
 
 
 func _get_damaged() -> void:
@@ -38,15 +45,24 @@ func _get_damaged() -> void:
 		_is_damageable = false
 		_health -= 1
 		if _health < max_health:
-			_sprite.texture = damaged_texture1
-		if _health < max_health / 2:
-			_sprite.texture = damaged_texture2
+			if _sprite.texture != damaged_texture0:
+				rubbleSound.play()
+				_sprite.texture = damaged_texture0
+		if _health < max_health / 2.0:
+			if _sprite.texture != damaged_texture1:
+				_sprite.texture = damaged_texture1
+				rubbleSound.play()
+		if _health < max_health / 4.0:
+			if _sprite.texture != damaged_texture2:
+				_sprite.texture = damaged_texture2
+				rubbleSound.play()
 		if _health == 0:
-			_sprite.texture = rubble_texture
-			_collider.disabled = true
-			_sprite.z_index = 0
+			if _sprite.texture != rubble_texture:
+				_sprite.texture = rubble_texture
+				_collider.disabled = true
+				_sprite.z_index = 0
+				explosionSound.play()
 			
-
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Zombie:
