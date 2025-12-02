@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://cdwlc4mf8yi3p"]
+[gd_scene load_steps=7 format=3 uid="uid://cdwlc4mf8yi3p"]
 
 [ext_resource type="Texture2D" uid="uid://b7j0a304yqle6" path="res://assets/character.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://cn1hpiib1y1ds" path="res://src/entities/player.gd" id="1_08t41"]
@@ -6,7 +6,7 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_08t41"]
 radius = 17.0
-height = 55.0
+height = 60.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
 radius = 18.0
@@ -17,6 +17,7 @@ radius = 18.0
 script = ExtResource("1_08t41")
 
 [node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 rotation = 1.5707964
@@ -40,4 +41,5 @@ texture = ExtResource("1_3vyb7")
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="PlayerHealth" parent="CanvasLayer" instance=ExtResource("3_1ie0h")]
+
 [connection signal="body_entered" from="Hitbox" to="." method="_on_area_2d_body_entered"]

@@ -15,7 +15,8 @@ func _ready() -> void:
 		grid_container.add_child(clone)
 	
 func take_damage():
-	grid_container.get_child(grid_container.get_child_count() - 1).queue_free()
+	if (grid_container.get_child_count() > 0):
+		grid_container.get_child(grid_container.get_child_count() - 1).queue_free()
 	
 	if grid_container.get_child_count() == 0:
 		pass # Implement going to the game over screen

@@ -17,8 +17,8 @@ script = ExtResource("1_qgn8i")
 damaged_texture1 = ExtResource("2_pg2su")
 damaged_texture2 = ExtResource("3_kwwan")
 rubble_texture = ExtResource("4_goo6w")
-max_health = 10
-damage_cooldown = 5.0
+max_health = 14
+damage_cooldown = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -9)
