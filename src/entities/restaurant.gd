@@ -5,14 +5,12 @@ extends Node
 @export var rubble_texture: Texture
 @export var max_health: int
 @export var damage_cooldown: float
-@export var time_until_cleanup: float
 
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _collider: CollisionShape2D = $CollisionShape2D
 
 var _health: int
 var _damage_cooldown: float
-var _time_until_cleanup: float
 var _is_damageable: bool = false
 var _attacking_zombies: Array[Zombie]
 
@@ -20,7 +18,6 @@ var _attacking_zombies: Array[Zombie]
 func _ready() -> void:
 	_health = max_health
 	_damage_cooldown = damage_cooldown
-	_time_until_cleanup = time_until_cleanup
 
 
 func _process(delta: float) -> void:
@@ -33,11 +30,6 @@ func _process(delta: float) -> void:
 		elif _attacking_zombies.size() > 0:
 			for zombie in _attacking_zombies:
 				_get_damaged()
-	else:
-		if _time_until_cleanup > 0:
-			_time_until_cleanup -= delta
-		else:
-			queue_free()
 
 
 func _get_damaged() -> void:
@@ -51,6 +43,8 @@ func _get_damaged() -> void:
 		if _health == 0:
 			_sprite.texture = rubble_texture
 			_collider.disabled = true
+			_sprite.z_index = 0
+			
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
