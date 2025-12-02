@@ -65,5 +65,8 @@ script = ExtResource("4_1p3bd")
 wall_prefab = ExtResource("5_m5w25")
 spotlight_prefab = ExtResource("6_u8ero")
 trap_prefab = ExtResource("7_u8ero")
+wall_cooldown = 1.0
+spotlight_cooldown = 4.0
+trap_cooldown = 7.0
 
 [connection signal="item_selected" from="." to="." method="_on_item_selected"]
