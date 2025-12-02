@@ -56,7 +56,7 @@ func _swap_building(ghost_building_index: int):
 func _create_building(building_prefab: PackedScene) -> void:
 	if !game_over:
 		var player_grid_cell = grid.get_player_grid_cell()
-		if player_grid_cell:
+		if player_grid_cell and !player_grid_cell.is_building_in_cell():
 			var new_building = SceneManager.load_scene(player_grid_cell, building_prefab)
 			new_building.set_angle(ghost_building.rotation_degrees)
 			grid.update_player_grid_cell(null)
