@@ -6,6 +6,7 @@ class_name Game extends Node
 static var grid: Grid
 static var player: Player
 static var restaurant: StaticBody2D
+static var game_over: bool
 
 
 func _ready() -> void:
@@ -17,6 +18,8 @@ func _ready() -> void:
 		if child is Hotbar:
 			child.create_building_button_pressed.connect(_create_building.bind())
 			child.building_swapped.connect(_swap_building.bind())
+	
+	restaurant.destroyed.connect(_set_game_over.bind())
 
 
 static func get_grid() -> Grid:
@@ -29,7 +32,17 @@ static func get_player() -> Player:
 
 static func get_restaurant() -> StaticBody2D:
 	return restaurant
+
+
+static func is_game_over() -> bool:
+	return game_over
+
+
+func _set_game_over() -> void:
+	game_over = true
+	interface.on_game_over()
 	
+
 func _swap_building(ghost_building_index: int):
 	ghost_building._change_ghost(ghost_building_index)
 	

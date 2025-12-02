@@ -14,6 +14,8 @@ var _damage_cooldown: float
 var _is_damageable: bool = false
 var _attacking_zombies: Array[Zombie]
 
+signal destroyed
+
 
 func _ready() -> void:
 	_health = max_health
@@ -30,6 +32,8 @@ func _process(delta: float) -> void:
 		elif _attacking_zombies.size() > 0:
 			for zombie in _attacking_zombies:
 				_get_damaged()
+	elif !Game.is_game_over():
+		emit_signal("destroyed")
 
 
 func _get_damaged() -> void:
@@ -45,7 +49,6 @@ func _get_damaged() -> void:
 			_collider.disabled = true
 			_sprite.z_index = 0
 			
-
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Zombie:
