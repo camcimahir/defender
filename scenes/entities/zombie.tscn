@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://bljcnv10d1qcl"]
+[gd_scene load_steps=5 format=3 uid="uid://bljcnv10d1qcl"]
 
 [ext_resource type="Script" uid="uid://cfnd4aded1baa" path="res://src/entities/zombie.gd" id="1_frpv3"]
 [ext_resource type="Texture2D" uid="uid://b7j0a304yqle6" path="res://assets/character.png" id="1_ihn6k"]
+[ext_resource type="AudioStream" uid="uid://bjx4qs1i6ht87" path="res://assets/male_hurt7-48124.mp3" id="3_asks5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_frpv3"]
 radius = 18.0
@@ -17,3 +18,6 @@ shape = SubResource("CircleShape2D_frpv3")
 modulate = Color(0.22465903, 0.47395194, 0.3011591, 1)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_ihn6k")
+
+[node name="deathSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_asks5")
