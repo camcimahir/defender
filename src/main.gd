@@ -13,5 +13,5 @@ func _ready() -> void:
 
 func _restart() -> void:
 	SceneManager.unload_scene(_game_scene)
-	Game.set_game_over(false)
 	_game_scene = SceneManager.load_scene(self, game_scene)
+	Game.set_game_over(false)

@@ -42,6 +42,7 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "The restaurant was destroyed."
+horizontal_alignment = 1
 
 [node name="RestartButton" type="Button" parent="."]
 layout_mode = 1

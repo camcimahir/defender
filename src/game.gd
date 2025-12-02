@@ -1,6 +1,7 @@
 class_name Game extends Node
 
 @onready var interface: Control = $CanvasLayer/Interface
+@onready var player_health: Control = $Player/CanvasLayer/PlayerHealth
 @onready var ghost_building: Node2D = $Ghost
 
 static var grid: Grid
@@ -19,7 +20,8 @@ func _ready() -> void:
 			child.create_building_button_pressed.connect(_create_building.bind())
 			child.building_swapped.connect(_swap_building.bind())
 	
-	restaurant.destroyed.connect(_activate_game_over.bind())
+	restaurant.destroyed.connect(_activate_game_over.bind("The restaurant was destroyed."))
+	player_health.dead.connect(_activate_game_over.bind("You died."))
 
 
 static func get_grid() -> Grid:
@@ -42,9 +44,9 @@ static func set_game_over(value: bool) -> void:
 	game_over = value
 
 
-func _activate_game_over() -> void:
+func _activate_game_over(death_message: String) -> void:
 	game_over = true
-	interface.on_game_over()
+	interface.on_game_over(death_message)
 	
 
 func _swap_building(ghost_building_index: int):
