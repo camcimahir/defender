@@ -5,11 +5,12 @@ class_name Player extends CharacterBody2D
 
 
 func get_input():
-	var input_direction = Input.get_vector("left", "right", "up", "down")
-	velocity = input_direction * speed
-	
-	if input_direction != Vector2.ZERO:
-		sprite.rotation = input_direction.angle() - PI / 2
+	if !Game.is_game_over():
+		var input_direction = Input.get_vector("left", "right", "up", "down")
+		velocity = input_direction * speed
+		
+		if input_direction != Vector2.ZERO:
+			sprite.rotation = input_direction.angle() - PI / 2
 
 
 func _physics_process(_delta):

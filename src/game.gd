@@ -19,7 +19,7 @@ func _ready() -> void:
 			child.create_building_button_pressed.connect(_create_building.bind())
 			child.building_swapped.connect(_swap_building.bind())
 	
-	restaurant.destroyed.connect(_set_game_over.bind())
+	restaurant.destroyed.connect(_activate_game_over.bind())
 
 
 static func get_grid() -> Grid:
@@ -38,7 +38,11 @@ static func is_game_over() -> bool:
 	return game_over
 
 
-func _set_game_over() -> void:
+static func set_game_over(value: bool) -> void:
+	game_over = value
+
+
+func _activate_game_over() -> void:
 	game_over = true
 	interface.on_game_over()
 	
