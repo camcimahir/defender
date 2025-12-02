@@ -87,12 +87,12 @@ func _on_wall_refresh_timer_timeout() -> void:
 
 
 func _on_spotlight_refresh_timer_timeout() -> void:
-	if building_ammounts[0] < 10:
+	if building_ammounts[1] < 5:
 		building_ammounts[1] += 1
 		self.set_item_text(1, str(building_ammounts[1]))
 
 
 func _on_trap_refresh_timer_timeout() -> void:
-	if building_ammounts[0] < 10: 
+	if building_ammounts[2] < 5: 
 		building_ammounts[2] += 1
 		self.set_item_text(2, str(building_ammounts[2]))
