@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://cjkh23m034ae5"]
+[gd_scene load_steps=9 format=3 uid="uid://cjkh23m034ae5"]
 
 [ext_resource type="Texture2D" uid="uid://b3vx1dgjop4pf" path="res://assets/restaurant.png" id="1_iky63"]
 [ext_resource type="Script" uid="uid://csfljxtdcrsfv" path="res://src/entities/restaurant.gd" id="1_qgn8i"]
+[ext_resource type="Texture2D" uid="uid://2sb4tyh4lidw" path="res://assets/restuarant_destroyed0.png" id="2_kwwan"]
 [ext_resource type="Texture2D" uid="uid://bel0nl88new4y" path="res://assets/restaurant_damaged1.png" id="2_pg2su"]
 [ext_resource type="Texture2D" uid="uid://wnf4k274fwyg" path="res://assets/restaurant_damaged2.png" id="3_kwwan"]
 [ext_resource type="Texture2D" uid="uid://csxgiryp3nt7b" path="res://assets/restaurant_rubble.png" id="4_goo6w"]
@@ -14,6 +15,7 @@ size = Vector2(180, 130)
 
 [node name="Restaurant" type="StaticBody2D"]
 script = ExtResource("1_qgn8i")
+damaged_texture0 = ExtResource("2_kwwan")
 damaged_texture1 = ExtResource("2_pg2su")
 damaged_texture2 = ExtResource("3_kwwan")
 rubble_texture = ExtResource("4_goo6w")

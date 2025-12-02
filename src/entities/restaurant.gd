@@ -1,5 +1,6 @@
 extends Node
 
+@export var damaged_texture0: Texture
 @export var damaged_texture1: Texture
 @export var damaged_texture2: Texture
 @export var rubble_texture: Texture
@@ -40,8 +41,10 @@ func _get_damaged() -> void:
 		_is_damageable = false
 		_health -= 1
 		if _health < max_health:
-			_sprite.texture = damaged_texture1
+			_sprite.texture = damaged_texture0
 		if _health < max_health / 2:
+			_sprite.texture = damaged_texture1
+		if _health < max_health / 4:
 			_sprite.texture = damaged_texture2
 		if _health == 0:
 			_sprite.texture = rubble_texture
