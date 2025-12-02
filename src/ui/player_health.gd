@@ -7,6 +7,7 @@ var grid_container: GridContainer
 
 signal dead
 
+
 func _ready() -> void:
 	heart = $GridContainer/TextureRect
 	grid_container = $GridContainer
@@ -15,6 +16,7 @@ func _ready() -> void:
 	for i in max_health - 1:
 		var clone = heart.duplicate()
 		grid_container.add_child(clone)
+
 
 func take_damage():
 	if (grid_container.get_child_count() > 0):
