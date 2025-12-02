@@ -14,9 +14,6 @@ func _ready() -> void:
 		var clone = heart.duplicate()
 		grid_container.add_child(clone)
 	
-func _process(delta: float) -> void:
-	pass
-	
 func take_damage():
 	grid_container.get_child(grid_container.get_child_count() - 1).queue_free()
 	
