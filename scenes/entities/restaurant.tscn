@@ -1,11 +1,25 @@
-[gd_scene load_steps=3 format=3 uid="uid://cjkh23m034ae5"]
+[gd_scene load_steps=8 format=3 uid="uid://cjkh23m034ae5"]
 
 [ext_resource type="Texture2D" uid="uid://b3vx1dgjop4pf" path="res://assets/restaurant.png" id="1_iky63"]
+[ext_resource type="Script" uid="uid://csfljxtdcrsfv" path="res://src/entities/restaurant.gd" id="1_qgn8i"]
+[ext_resource type="Texture2D" uid="uid://bel0nl88new4y" path="res://assets/restaurant_damaged1.png" id="2_pg2su"]
+[ext_resource type="Texture2D" uid="uid://wnf4k274fwyg" path="res://assets/restaurant_damaged2.png" id="3_kwwan"]
+[ext_resource type="Texture2D" uid="uid://csxgiryp3nt7b" path="res://assets/restaurant_rubble.png" id="4_goo6w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qgn8i"]
 size = Vector2(175, 126)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_61b2u"]
+size = Vector2(180, 130)
+
 [node name="Restaurant" type="StaticBody2D"]
+script = ExtResource("1_qgn8i")
+damaged_texture1 = ExtResource("2_pg2su")
+damaged_texture2 = ExtResource("3_kwwan")
+rubble_texture = ExtResource("4_goo6w")
+max_health = 10
+damage_cooldown = 5.0
+time_until_cleanup = 3.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -9)
@@ -16,3 +30,12 @@ modulate = Color(0.4147014, 0.2558391, 0.15962324, 1)
 z_index = 2
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_iky63")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_61b2u")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
