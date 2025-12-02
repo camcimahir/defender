@@ -1,5 +1,6 @@
 extends Node
 
+@export var damaged_texture0: Texture
 @export var damaged_texture1: Texture
 @export var damaged_texture2: Texture
 @export var rubble_texture: Texture
@@ -17,9 +18,6 @@ var _is_damageable: bool = false
 var _attacking_zombies: Array[Zombie]
 
 signal destroyed
-var isHalf: bool = false #detect if sound should be played
-var isHalf2: bool = false
-var isRubble: bool = false
 
 
 func _ready() -> void:
@@ -47,22 +45,23 @@ func _get_damaged() -> void:
 		_is_damageable = false
 		_health -= 1
 		if _health < max_health:
-			_sprite.texture = damaged_texture1
-			if isHalf == false:
+			if _sprite.texture != damaged_texture0:
 				rubbleSound.play()
-			isHalf = true;
+				_sprite.texture = damaged_texture0
 		if _health < max_health / 2.0:
-			_sprite.texture = damaged_texture2
-			if isHalf2 == false:
+			if _sprite.texture != damaged_texture1:
+				_sprite.texture = damaged_texture1
 				rubbleSound.play()
-			isHalf2 = true;
+		if _health < max_health / 4.0:
+			if _sprite.texture != damaged_texture2:
+				_sprite.texture = damaged_texture2
+				rubbleSound.play()
 		if _health == 0:
-			_sprite.texture = rubble_texture
-			_collider.disabled = true
-			_sprite.z_index = 0
-			if isRubble == false:
+			if _sprite.texture != rubble_texture:
+				_sprite.texture = rubble_texture
+				_collider.disabled = true
+				_sprite.z_index = 0
 				explosionSound.play()
-			isRubble = true;
 			
 
 func _on_area_2d_body_entered(body: Node2D) -> void:

@@ -15,7 +15,6 @@
 [ext_resource type="AudioStream" uid="uid://cnft4o4f4ko8x" path="res://assets/spooky_ambiance.ogg" id="13_kvuet"]
 
 [node name="Game" type="Node2D"]
-position = Vector2(-1, -1)
 script = ExtResource("1_iywne")
 
 [node name="Background" type="Sprite2D" parent="."]
