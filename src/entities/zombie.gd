@@ -14,16 +14,6 @@ var knockback_timer: float = 0.0
 var move_speed_multiplier: float = 1.0
 var is_stunned: float = false
 
-func _ready():
-	#used these for testing we can remove them
-	if player == null:
-		print("[Zombie] WARNING: Player node not found in current scene.")
-	if restaurant == null:
-		print("[Zombie] WARNING: Restaurant node not found in current scene.")
-	if grid == null:
-		print("[Zombie] INFO: Grid not found.")
-
-
 func _physics_process(delta):
 	if player == null or restaurant == null:
 		return
